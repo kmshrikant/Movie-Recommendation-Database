@@ -1,0 +1,136 @@
+USE movie_rec;
+
+-- Users
+INSERT INTO users (name, age, city) VALUES
+('Aarav', 24, 'Delhi'),
+('Siya', 28, 'Mumbai'),
+('Kabir', 31, 'Bengaluru'),
+('Meera', 26, 'Pune'),
+('Rohan', 29, 'Hyderabad'),
+('Ananya', 27, 'Chennai'),
+('Vikram', 33, 'Kolkata'),
+('Neha', 25, 'Jaipur'),
+('Ishita', 30, 'Ahmedabad'),
+('Arjun', 27, 'Noida'),
+('Sana', 26, 'Lucknow');
+
+-- Movies
+INSERT INTO movies (title, release_year, runtime_min, language, maturity_rating) VALUES
+('Inception', 2010, 148, 'English', 'PG-13'),
+('Interstellar', 2014, 169, 'English', 'PG-13'),
+('3 Idiots', 2009, 170, 'Hindi', 'PG-13'),
+('Dangal', 2016, 161, 'Hindi', 'PG-13'),
+('The Dark Knight', 2008, 152, 'English', 'PG-13'),
+('Zindagi Na Milegi Dobara', 2011, 155, 'Hindi', 'PG-13'),
+('Taare Zameen Par', 2007, 165, 'Hindi', 'PG'),
+('The Prestige', 2006, 130, 'English', 'PG-13'),
+('Mad Max: Fury Road', 2015, 120, 'English', 'R'),
+('Barfi!', 2012, 151, 'Hindi', 'PG-13'),
+('Shershaah', 2021, 135, 'Hindi', 'PG-13'),
+('Tenet', 2020, 150, 'English', 'PG-13'),
+('Dil Chahta Hai', 2001, 183, 'Hindi', 'PG-13');
+
+-- Genres
+INSERT INTO genres (genre_name) VALUES
+('Action'),
+('Drama'),
+('Sci-Fi'),
+('Comedy'),
+('Adventure'),
+('Thriller'),
+('Romance');
+
+-- Movie-Genre mapping
+INSERT INTO movie_genres (movie_id, genre_id) VALUES
+(1, 1), (1, 3), (1, 6),
+(2, 2), (2, 3), (2, 5),
+(3, 2), (3, 4),
+(4, 2), (4, 5),
+(5, 1), (5, 2), (5, 6),
+(6, 2), (6, 4), (6, 5),
+(7, 2), (7, 4),
+(8, 2), (8, 6),
+(9, 1), (9, 5),
+(10, 2), (10, 7),
+(11, 1), (11, 2),
+(12, 1), (12, 3), (12, 6),
+(13, 2), (13, 4), (13, 7);
+
+-- People (actors/directors)
+INSERT INTO people (person_name) VALUES
+('Christopher Nolan'),
+('Leonardo DiCaprio'),
+('Matthew McConaughey'),
+('Aamir Khan'),
+('Nitesh Tiwari'),
+('Christian Bale'),
+('Hrithik Roshan'),
+('Zoya Akhtar'),
+('Darsheel Safary'),
+('Hugh Jackman'),
+('Tom Hardy'),
+('Sidharth Malhotra'),
+('Farhan Akhtar');
+
+-- Movie cast / directors
+INSERT INTO movie_cast (movie_id, person_id, role, character_name) VALUES
+(1, 1, 'director', NULL),
+(1, 2, 'actor', 'Cobb'),
+(2, 1, 'director', NULL),
+(2, 3, 'actor', 'Cooper'),
+(3, 4, 'actor', 'Rancho'),
+(4, 5, 'director', NULL),
+(4, 4, 'actor', 'Mahavir Singh Phogat'),
+(5, 1, 'director', NULL),
+(5, 6, 'actor', 'Bruce Wayne'),
+(6, 8, 'director', NULL),
+(6, 7, 'actor', 'Arjun'),
+(7, 4, 'director', NULL),
+(7, 9, 'actor', 'Ishaan'),
+(8, 1, 'director', NULL),
+(8, 10, 'actor', 'Robert Angier'),
+(9, 11, 'actor', 'Max Rockatansky'),
+(11, 12, 'actor', 'Vikram Batra'),
+(13, 13, 'actor', 'Akash');
+
+-- Ratings
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(1, 1, 5), (1, 2, 5), (1, 3, 4), (1, 8, 5), (1, 12, 4),
+(2, 2, 5), (2, 5, 4), (2, 9, 4), (2, 11, 5),
+(3, 3, 5), (3, 4, 4), (3, 7, 5), (3, 13, 4),
+(4, 6, 5), (4, 3, 4), (4, 10, 4),
+(5, 1, 4), (5, 5, 5), (5, 8, 4),
+(6, 4, 5), (6, 7, 4), (6, 10, 5),
+(7, 2, 4), (7, 8, 5), (7, 9, 4), (7, 12, 5),
+(8, 3, 4), (8, 6, 5), (8, 10, 5),
+(9, 11, 5), (9, 4, 4),
+(10, 13, 5), (10, 6, 4),
+(11, 1, 4), (11, 12, 4);
+
+-- Watch history
+INSERT INTO watch_history (user_id, movie_id, watch_minutes, completed_flag) VALUES
+(1, 1, 148, 1), (1, 2, 169, 1), (1, 8, 130, 1),
+(2, 2, 169, 1), (2, 5, 152, 1), (2, 9, 120, 1),
+(3, 3, 170, 1), (3, 4, 150, 0), (3, 7, 165, 1),
+(4, 6, 155, 1), (4, 3, 170, 1), (4, 10, 151, 1),
+(5, 5, 152, 1), (5, 1, 148, 1),
+(6, 4, 161, 1), (6, 10, 151, 1),
+(7, 8, 130, 1), (7, 2, 169, 0), (7, 12, 150, 1),
+(8, 6, 155, 1), (8, 10, 151, 1),
+(9, 11, 135, 1), (9, 4, 161, 1),
+(10, 13, 183, 1),
+(11, 12, 150, 1);
+
+-- Wishlist
+INSERT INTO wishlist (user_id, movie_id) VALUES
+(1, 5), (1, 9),
+(2, 1), (2, 10),
+(3, 2),
+(4, 4),
+(5, 6),
+(6, 8),
+(7, 3),
+(8, 7),
+(9, 12),
+(10, 11),
+(11, 13);
